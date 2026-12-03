@@ -25,18 +25,10 @@ jobs:
           echo "ANDROID_HOME=/usr/local/lib/android/sdk" >> $GITHUB_ENV
           echo "ANDROID_SDK_ROOT=/usr/local/lib/android/sdk" >> $GITHUB_ENV
           yes | /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager --licenses || true
-      - name: Install Flet and Build Landscape APK
+      - name: Install Flet and Build APK
         run: |
           pip install flet==0.25.2
           flet build apk --project "FF Headshot Arena" --org "com.hossain.ffarena" --product "FF Headshot Arena" --no-rich-output
-      - name: Patch AndroidManifest for Forced Landscape & Rebuild
-        run: |
-          MANIFEST="build/flutter/android/app/src/main/AndroidManifest.xml"
-          if [ -f "$MANIFEST" ]; then
-            sed -i 's/android:name=".MainActivity"/android:name=".MainActivity" android:screenOrientation="sensorLandscape"/g' "$MANIFEST"
-            cd build/flutter && flutter build apk --release
-            mkdir -p ../apk && cp build/app/outputs/flutter-apk/app-release.apk ../apk/app-release.apk
-          fi
       - name: Upload Game APK
         uses: actions/upload-artifact@v4
         with:
