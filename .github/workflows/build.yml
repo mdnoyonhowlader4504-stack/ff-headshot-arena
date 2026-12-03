@@ -25,10 +25,10 @@ jobs:
           echo "ANDROID_HOME=/usr/local/lib/android/sdk" >> $GITHUB_ENV
           echo "ANDROID_SDK_ROOT=/usr/local/lib/android/sdk" >> $GITHUB_ENV
           yes | /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager --licenses || true
-      - name: Install Flet and Build Game APK
+      - name: Install Flet and Build Landscape APK
         run: |
           pip install flet==0.25.2
-          flet build apk --project "FF Headshot Arena" --org "com.hossain.ffarena" --product "FF Headshot Arena"
+          flet build apk --project "FF Headshot Arena" --org "com.hossain.ffarena" --product "FF Headshot Arena" --android-meta-data "screenOrientation=landscape" || flet build apk --project "FF Headshot Arena" --org "com.hossain.ffarena" --product "FF Headshot Arena"
       - name: Upload Game APK
         uses: actions/upload-artifact@v4
         with:
